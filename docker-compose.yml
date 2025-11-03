@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  sherlock-bot:
+    build: .
+    restart: always
+    environment:
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - ADMIN_IDS=${ADMIN_IDS}
+      - DB_PATH=${DB_PATH}
+      - BLAST_RATE_LIMIT_PER_MIN=${BLAST_RATE_LIMIT_PER_MIN}
+      - BLAST_DRY_RUN=${BLAST_DRY_RUN}
+    volumes:
+      - ./sherlock_records.db:/app/sherlock_records.db
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

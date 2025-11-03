@@ -1,0 +1,26 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: sherlock
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+      POSTGRES_DB: sherlock
+    volumes:
+      - sherlock_pgdata:/var/lib/postgresql/data
+
+  sherlock-bot:
+    build: .
+    restart: always
+    environment:
+      - TELEGRAM_TOKEN=${TELEGRAM_TOKEN}
+      - ADMIN_IDS=${ADMIN_IDS}
+      - DATABASE_URL=postgresql://sherlock:${POSTGRES_PASSWORD:-change_me}@db:5432/sherlock
+    depends_on:
+      - db
+    volumes:
+      - ./app_data:/app/data
+
+volumes:
+  sherlock_pgdata:
